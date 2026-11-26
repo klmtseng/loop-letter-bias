@@ -1,0 +1,4 @@
+n = 1221
+base            majority-vote acc  56.76%
+damp_10_14_k2   majority-vote acc  53.32%  diff -3.4pp  base-only 107 cfg-only 65  McNemar p 0.0017
+damp_6_18_k2    majority-vote acc  55.12%  diff -1.6pp  base-only 54 cfg-only 34  McNemar p 0.0422

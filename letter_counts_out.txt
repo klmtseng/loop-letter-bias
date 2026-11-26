@@ -1,0 +1,11 @@
+original order, n = 1221: letter chosen (A B C D E) | top-1 token not a letter
+ base              237   389   215   211   169 |     0
+ damp_10_14_k2     103   574   287   215    42 |     0
+ damp_6_18_k2      622   256   163   165    15 |     0
+ damp_6_18_k3      474   261   239   247     0 |     2
+ rep_10_14_k2      135   407   331   304    44 |    33
+ skip_10_14       1055    46    41    36    43 |  1158
+shifts 1-4, 4884 answers per config: letter chosen (A B C D E)
+ base              972  1496   933   853   630
+ damp_10_14_k2     476  2228  1220   816   144
+ damp_6_18_k2     2569   937   665   662    51

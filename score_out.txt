@@ -1,0 +1,21 @@
+n = 1221
+config           acc     mean_lp_gold  pred!=base
+base              54.7%    -1.500      0 (0.0%)
+damp_10_14_k2     44.6%    -1.489      393 (32.2%)
+damp_6_18_k2      41.0%    -1.466      488 (40.0%)
+damp_6_18_k3      41.4%    -1.521      479 (39.2%)
+rep_10_14_k2      43.7%    -1.533      458 (37.5%)
+skip_10_14        20.8%    -2.130      985 (80.7%)
+
+Premise checks
+ 1 base acc >= 35%: PASS (54.7%)
+ 2 skip control differs >=5% and is worse: PASS (80.7% differ, acc 20.8%)
+
+Damped vs base (paired exact McNemar, Holm over 3)
+ damp_10_14_k2  diff -10.1pp  95% CI [-12.7, -7.5]  base-only-right 197  cfg-only-right 74  p 4.561e-14  Holm 4.561e-14  -> HURTS
+ damp_6_18_k2   diff -13.7pp  95% CI [-16.4, -10.9]  base-only-right 240  cfg-only-right 73  p 6.2e-22  Holm 1.86e-21  -> HURTS
+ damp_6_18_k3   diff -13.3pp  95% CI [-16.1, -10.6]  base-only-right 242  cfg-only-right 79  p 2.212e-20  Holm 4.423e-20  -> HURTS
+ (descriptive) rep_10_14_k2   diff -11.0pp  p 8.709e-15
+ (descriptive) skip_10_14     diff -33.9pp  p 8.422e-65
+
+OVERALL: no damped config improves accuracy -> training-free route not supported on this model
