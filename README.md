@@ -119,6 +119,29 @@ rotation's vote still carries that rotation's letter preference. I don't know wh
 scorings is closer to the effect I wanted to measure, and a third method could land outside this
 range. I report both tables and have left the pre-registered verdict as it was.
 
+## Accuracy by answer position (post hoc, added after a reader asked)
+
+A reader of the first write-up asked whether the letter preference was still there inside each
+rotation, hidden by the average. It is. These numbers use single forward passes with no combining,
+pooled over all five rotations, so each config has 1,221 questions with the correct answer under
+each letter.
+
+| config | correct answer under A | B | C | D | E | share of all answers that are "A" |
+|---|---|---|---|---|---|---|
+| base | 53.1% | 70.1% | 51.6% | 47.7% | 38.2% | 19.8% |
+| damp_10_14_k2 | 30.5% | 82.7% | 54.9% | 38.9% | 12.4% | 9.5% |
+| damp_6_18_k2 | 82.4% | 50.9% | 39.5% | 31.9% | 4.7% | 52.3% |
+
+`damp_6_18_k2` gets 82.4% right when the correct answer sits under "A" and 4.7% when it sits under
+"E". `damp_10_14_k2` peaks at "B" instead (82.7% right there, 12.4% under "E"), and "B" takes 45.9% of
+its answers. The unmodified
+model is uneven too (38.2% to 70.1%), but both looped configs are far more so. Averaging over
+rotations cancels this in the score. It does not remove it from the model.
+
+Accuracy per single rotation shows little of this, because every rotation has correct answers
+under every letter: 49.5% to 54.7% for base, 43.1% to 44.6% for `damp_10_14_k2`, and 40.9% to
+43.3% for `damp_6_18_k2`. `position_breakdown.py` prints all of these.
+
 ## What I take from this
 
 On this model and dataset, with these layer ranges, training-free damped looping gave no accuracy
@@ -169,11 +192,12 @@ says the damped models shifted heavily toward "A". That holds for the 6–17 con
 | `score.py`, `score_perm.py` | pre-registered scorers; `score_perm.py --selftest` runs its negative controls |
 | `majority_vote.py` | post-hoc sensitivity check (plurality vote) |
 | `letter_counts.py` | prints the letter counts quoted above |
+| `position_breakdown.py` | post-hoc accuracy per rotation and by position of the correct answer |
 | `eval_validation.jsonl` | per-question log-probabilities, original order, all six configs |
 | `perm.jsonl` | the same for shifts 1–4, three configs (`base`, `damp_10_14_k2`, `damp_6_18_k2`) |
 | `repro0.jsonl` | first 20 questions re-run at shift 0 with the rotation runner, to check it reproduces the first run |
 | `pilot_train.jsonl` | 30-question pilot on the training split, used for timing and the power estimate |
-| `score_out.txt`, `score_perm_out.txt`, `majority_vote_out.txt`, `letter_counts_out.txt`, `identity_check_out.txt` | script outputs |
+| `score_out.txt`, `score_perm_out.txt`, `majority_vote_out.txt`, `letter_counts_out.txt`, `position_breakdown_out.txt`, `identity_check_out.txt` | script outputs |
 
 This repository is a fresh export, so its git history does not prove the freeze order. The files as
 frozen have these MD5 sums: `PREREG.md` 6c21132ac41608825c9885781b65de4e, `PREREG_perm.md`
@@ -190,6 +214,7 @@ python3 score_perm.py eval_validation.jsonl perm.jsonl repro0.jsonl 1221
 python3 score_perm.py --selftest
 python3 majority_vote.py eval_validation.jsonl perm.jsonl
 python3 letter_counts.py eval_validation.jsonl perm.jsonl
+python3 position_breakdown.py eval_validation.jsonl perm.jsonl
 ```
 
 Re-running inference needs `torch`, `transformers` (I used 2.10.0 and 5.4.0), `pandas` and the CommonsenseQA validation parquet

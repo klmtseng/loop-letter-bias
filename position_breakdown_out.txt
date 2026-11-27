@@ -1,0 +1,12 @@
+accuracy per single rotation (shift 0 1 2 3 4 | mean)
+ base             54.7  49.5  50.1  52.7  53.6 |  52.2
+ damp_10_14_k2    44.6  43.1  43.3  44.0  44.3 |  43.9
+ damp_6_18_k2     41.0  40.9  43.3  41.3  42.9 |  41.9
+accuracy by letter the correct answer sits under (A B C D E), five rotations pooled, 1221 questions per letter
+ base             53.1  70.1  51.6  47.7  38.2
+ damp_10_14_k2    30.5  82.7  54.9  38.9  12.4
+ damp_6_18_k2     82.4  50.9  39.5  31.9   4.7
+share of answers given to each letter (A B C D E), five rotations pooled, 6105 answers per config
+ base             19.8  30.9  18.8  17.4  13.1
+ damp_10_14_k2     9.5  45.9  24.7  16.9   3.0
+ damp_6_18_k2     52.3  19.5  13.6  13.5   1.1
